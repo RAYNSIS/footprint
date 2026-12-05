@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -58,13 +59,13 @@ class GateTest(unittest.TestCase):
 
     def test_hook_script_runs_from_a_plain_clone(self) -> None:
         self.h.session("s", [assistant(90000)])
-        env = {"CLAUDE_CONFIG_DIR": str(self.h.path), "PATH": "/usr/bin:/bin"}
+        env = {"CLAUDE_CONFIG_DIR": str(self.h.path), "PATH": "/usr/bin:/bin", **({"SYSTEMROOT": os.environ["SYSTEMROOT"]} if "SYSTEMROOT" in os.environ else {})}
         run = subprocess.run([sys.executable, str(REPO / "raynsis_footprint" / "hook.py")], capture_output=True, text=True, env=env, cwd="/")
         self.assertEqual(run.returncode, 0)
         self.assertEqual(run.stdout.strip(), "raynsis-footprint: last startup tokens 90000 over limit 55000")
 
     def test_hook_script_survives_a_missing_home(self) -> None:
-        env = {"CLAUDE_CONFIG_DIR": str(self.h.path / "does-not-exist"), "PATH": "/usr/bin:/bin"}
+        env = {"CLAUDE_CONFIG_DIR": str(self.h.path / "does-not-exist"), "PATH": "/usr/bin:/bin", **({"SYSTEMROOT": os.environ["SYSTEMROOT"]} if "SYSTEMROOT" in os.environ else {})}
         run = subprocess.run([sys.executable, str(REPO / "raynsis_footprint" / "hook.py")], capture_output=True, text=True, env=env, cwd="/")
         self.assertEqual((run.returncode, run.stdout), (0, ""))
 
