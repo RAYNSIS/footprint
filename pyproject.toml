@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raynsis-footprint"
+dynamic = ["version"]
+description = "Measure, trim and cap the startup context of a Claude Code install."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "RAYNSIS AI Workforce" }]
+keywords = ["claude-code", "context-window", "hooks", "tokens", "coding-agents", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+raynsis-footprint = "raynsis_footprint.cli:main"
+
+[tool.setuptools]
+packages = ["raynsis_footprint"]
+
+[tool.setuptools.dynamic]
+version = { attr = "raynsis_footprint.__version__" }
